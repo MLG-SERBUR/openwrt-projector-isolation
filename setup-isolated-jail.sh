@@ -105,6 +105,9 @@ uci set dhcp.approved_domains=ipset
 # IMPORTANT: Name must be an add_list in OpenWrt 25.x for proper fw4 rendering
 uci add_list dhcp.approved_domains.name='approved_domains'
 uci add_list dhcp.approved_domains.domain='netflix.com'
+# Pluto TV API, playback, and CDN domains
+uci add_list dhcp.approved_domains.domain='pluto.tv'
+uci add_list dhcp.approved_domains.domain='plutotv.net'
 uci add_list dhcp.approved_domains.domain='youtube.com'
 uci add_list dhcp.approved_domains.domain='googlevideo.com'
 uci add_list dhcp.approved_domains.domain='mtalk.google.com'
