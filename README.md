@@ -106,3 +106,16 @@ logread -f -e Reject-All-Unapproved-Jail | awk '{printf "[%s %s] ", $2, $3; for(
 ```
 
 *(Press `Ctrl + C` at any time to stop the feed).*
+
+---
+
+# Connect to the projector with ADB
+
+The `Port-Forward-ADB` firewall rule forwards TCP port `5555` from the AP's LAN address to the projector. From a device on the main LAN, connect to the AP's LAN address, not the projector's address:
+
+```bash
+adb connect <AP-LAN-IP>:5555
+adb devices
+```
+
+Connecting directly to the projector's IP requires a route to the projector's subnet through the AP; without that route, the client sends traffic via its default gateway instead.
